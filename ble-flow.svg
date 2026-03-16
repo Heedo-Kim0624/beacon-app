@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8faff" /><stop offset="100%" style="stop-color:#eef2fa" />
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrR" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#e53935"/>
+    </marker>
+    <marker id="arrG" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrO" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#e65100"/>
+    </marker>
+    <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#00000015"/></filter>
+  </defs>
+
+  <rect width="1000" height="1400" fill="url(#bg)" rx="0"/>
+
+  <!-- Title -->
+  <rect x="30" y="20" width="940" height="55" rx="12" fill="#1a73e8" filter="url(#sh)"/>
+  <text x="500" y="52" text-anchor="middle" fill="white" font-size="22" font-weight="700">BLE 비콘 탐색 → 연결 → 데이터 수신 흐름</text>
+
+  <!-- =============================== -->
+  <!-- STEP 1: 권한 요청 -->
+  <!-- =============================== -->
+  <rect x="50" y="100" width="900" height="150" rx="14" fill="white" filter="url(#sh)"/>
+  <rect x="50" y="100" width="900" height="38" rx="14" fill="#1565c0"/>
+  <rect x="50" y="124" width="900" height="14" fill="#1565c0"/>
+  <circle cx="80" cy="119" r="13" fill="white" opacity="0.3"/>
+  <text x="80" y="124" text-anchor="middle" fill="white" font-size="16" font-weight="800">1</text>
+  <text x="110" y="125" fill="white" font-size="15" font-weight="700">권한 요청  —  requestPermissions()</text>
+
+  <text x="80" y="165" font-size="13" fill="#333">사용자가 <tspan font-weight="700" fill="#1565c0">"근무 시작"</tspan> 버튼 클릭</text>
+  <text x="80" y="188" font-size="12" fill="#555">→  handleStartWork()  →  requestPermissions()</text>
+
+  <!-- Permission boxes -->
+  <rect x="530" y="150" width="150" height="36" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="605" y="173" text-anchor="middle" font-size="11" fill="#1565c0" font-weight="600">BLUETOOTH_SCAN</text>
+  <rect x="695" y="150" width="170" height="36" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="780" y="173" text-anchor="middle" font-size="11" fill="#1565c0" font-weight="600">BLUETOOTH_CONNECT</text>
+  <rect x="612" y="195" width="185" height="36" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="705" y="218" text-anchor="middle" font-size="11" fill="#1565c0" font-weight="600">ACCESS_FINE_LOCATION</text>
+
+  <text x="80" y="235" font-size="11" fill="#888">Android API 31+ : 3개 권한 동시 요청  |  API &lt;31 : 위치 권한만 요청</text>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="255" x2="500" y2="290" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="515" y="278" font-size="10" fill="#1a73e8" font-weight="600">granted ✓</text>
+
+  <!-- =============================== -->
+  <!-- STEP 2: BLE 스캔 시작 -->
+  <!-- =============================== -->
+  <rect x="50" y="295" width="900" height="195" rx="14" fill="white" filter="url(#sh)"/>
+  <rect x="50" y="295" width="900" height="38" rx="14" fill="#1565c0"/>
+  <rect x="50" y="319" width="900" height="14" fill="#1565c0"/>
+  <circle cx="80" cy="314" r="13" fill="white" opacity="0.3"/>
+  <text x="80" y="319" text-anchor="middle" fill="white" font-size="16" font-weight="800">2</text>
+  <text x="110" y="320" fill="white" font-size="15" font-weight="700">BLE 스캔 시작  —  beginScanning()</text>
+
+  <!-- Beacon icon -->
+  <circle cx="150" cy="400" r="35" fill="#e3f2fd" stroke="#1a73e8" stroke-width="2"/>
+  <text x="150" y="395" text-anchor="middle" font-size="22">📡</text>
+  <text x="150" y="415" text-anchor="middle" font-size="8" fill="#1565c0" font-weight="600">Beacon</text>
+
+  <!-- Broadcast waves -->
+  <path d="M 190 385 Q 210 370 210 400 Q 210 430 190 415" fill="none" stroke="#90caf9" stroke-width="1.5"/>
+  <path d="M 200 378 Q 225 360 225 400 Q 225 440 200 422" fill="none" stroke="#90caf9" stroke-width="1.2"/>
+  <path d="M 210 372 Q 240 350 240 400 Q 240 450 210 428" fill="none" stroke="#bbdefb" stroke-width="1"/>
+
+  <!-- Arrow to phone -->
+  <line x1="245" y1="400" x2="290" y2="400" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="267" y="393" text-anchor="middle" font-size="9" fill="#1a73e8">BLE Adv</text>
+
+  <!-- Phone / BleManager -->
+  <rect x="295" y="360" width="280" height="85" rx="10" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+  <text x="435" y="383" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">BleManager.startDeviceScan()</text>
+  <line x1="310" y1="392" x2="560" y2="392" stroke="#c8e6c9"/>
+  <text x="435" y="410" text-anchor="middle" font-size="11" fill="#555">serviceUUIDs: <tspan fill="#e65100">null</tspan> (모든 UUID 수신)</text>
+  <text x="435" y="428" text-anchor="middle" font-size="11" fill="#555">allowDuplicates: <tspan fill="#e65100">true</tspan>  |  scanMode: <tspan fill="#e65100">2</tspan> (LOW_LATENCY)</text>
+
+  <!-- Arrow to filter -->
+  <line x1="580" y1="400" x2="625" y2="400" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- Device Name Filter -->
+  <rect x="630" y="365" width="290" height="75" rx="10" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="775" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">디바이스 이름 필터링</text>
+  <line x1="645" y1="398" x2="905" y2="398" stroke="#ffe0b2"/>
+  <text x="775" y="418" text-anchor="middle" font-size="12" fill="#555">device.name === <tspan font-weight="700" fill="#e65100">"{account.beaconId}"</tspan></text>
+  <text x="775" y="435" text-anchor="middle" font-size="10" fill="#888">이름 불일치 디바이스는 무시</text>
+
+  <!-- Scan restart note -->
+  <text x="80" y="475" font-size="11" fill="#888">⟳ 스캔 자동 재시작: <tspan font-weight="600" fill="#555">25초</tspan>마다 stop → 200ms 대기 → restart  (BLE 스택 안정화)</text>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="495" x2="500" y2="530" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="515" y="518" font-size="10" fill="#2e7d32" font-weight="600">match ✓</text>
+
+  <!-- =============================== -->
+  <!-- STEP 3: RSSI 데이터 수신 -->
+  <!-- =============================== -->
+  <rect x="50" y="535" width="900" height="225" rx="14" fill="white" filter="url(#sh)"/>
+  <rect x="50" y="535" width="900" height="38" rx="14" fill="#1565c0"/>
+  <rect x="50" y="559" width="900" height="14" fill="#1565c0"/>
+  <circle cx="80" cy="554" r="13" fill="white" opacity="0.3"/>
+  <text x="80" y="559" text-anchor="middle" fill="white" font-size="16" font-weight="800">3</text>
+  <text x="110" y="560" fill="white" font-size="15" font-weight="700">RSSI 데이터 수신  —  onDeviceFound(device)</text>
+
+  <!-- Debounce -->
+  <rect x="80" y="590" width="380" height="80" rx="10" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1.5"/>
+  <text x="270" y="614" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">디바운스 체크 (900ms)</text>
+  <line x1="95" y1="622" x2="445" y2="622" stroke="#ffcdd2"/>
+  <text x="270" y="642" text-anchor="middle" font-size="12" fill="#555">now - lastRSSITimeRef &lt; <tspan font-weight="700" fill="#c62828">900ms</tspan></text>
+  <text x="270" y="660" text-anchor="middle" font-size="11" fill="#888">→ 너무 빠른 수신은 무시 (return)</text>
+
+  <!-- Arrow -->
+  <line x1="465" y1="630" x2="515" y2="630" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="490" y="622" font-size="9" fill="#2e7d32">pass</text>
+
+  <!-- Data collection -->
+  <rect x="520" y="590" width="400" height="80" rx="10" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+  <text x="720" y="614" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">데이터 수집 및 저장</text>
+  <line x1="535" y1="622" x2="905" y2="622" stroke="#c8e6c9"/>
+  <text x="720" y="642" text-anchor="middle" font-size="12" fill="#555">rssiDataRef.push({ <tspan fill="#e65100">rssi</tspan>, <tspan fill="#e65100">timestamp</tspan>, status: '<tspan fill="#2e7d32">detected</tspan>' })</text>
+  <text x="720" y="660" text-anchor="middle" font-size="11" fill="#888">lastRSSITimeRef = Date.now()</text>
+
+  <!-- UI Update -->
+  <rect x="200" y="690" width="600" height="55" rx="10" fill="#e3f2fd" stroke="#90caf9" stroke-width="1.5"/>
+  <text x="500" y="714" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">UI 상태 실시간 갱신</text>
+  <text x="500" y="733" text-anchor="middle" font-size="11" fill="#555">setCurrentRSSI(rssi)  |  setSignalStatus('detected')  |  setDataCount(n)  |  setLastDetected(ts)</text>
+
+  <!-- Arrow from data to UI -->
+  <line x1="720" y1="674" x2="720" y2="688" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="765" x2="500" y2="800" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- =============================== -->
+  <!-- STEP 4: 신호 유실 감지 -->
+  <!-- =============================== -->
+  <rect x="50" y="805" width="900" height="170" rx="14" fill="white" filter="url(#sh)"/>
+  <rect x="50" y="805" width="900" height="38" rx="14" fill="#c62828"/>
+  <rect x="50" y="829" width="900" height="14" fill="#c62828"/>
+  <circle cx="80" cy="824" r="13" fill="white" opacity="0.3"/>
+  <text x="80" y="829" text-anchor="middle" fill="white" font-size="16" font-weight="800">4</text>
+  <text x="110" y="830" fill="white" font-size="15" font-weight="700">신호 유실 감지  —  startLostDetection()</text>
+
+  <!-- Timer check -->
+  <rect x="80" y="860" width="400" height="95" rx="10" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1.5"/>
+  <text x="280" y="885" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">1초 간격 체크 (setInterval)</text>
+  <line x1="95" y1="893" x2="465" y2="893" stroke="#ffcdd2"/>
+  <text x="280" y="913" text-anchor="middle" font-size="12" fill="#555">now - lastRSSITimeRef > <tspan font-weight="700" fill="#c62828">3000ms</tspan></text>
+  <text x="280" y="933" text-anchor="middle" font-size="11" fill="#888">마지막 수신 후 3초 초과 시 유실 판정</text>
+
+  <!-- Arrow -->
+  <line x1="485" y1="905" x2="525" y2="905" stroke="#e53935" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="505" y="898" font-size="9" fill="#c62828">lost!</text>
+
+  <!-- Lost action -->
+  <rect x="530" y="860" width="390" height="95" rx="10" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="725" y="885" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">유실 기록 및 UI 갱신</text>
+  <line x1="545" y1="893" x2="905" y2="893" stroke="#ffe0b2"/>
+  <text x="725" y="913" text-anchor="middle" font-size="12" fill="#555">rssiDataRef.push({ rssi: <tspan fill="#c62828">''</tspan>, ts, status: '<tspan fill="#c62828">lost</tspan>' })</text>
+  <text x="725" y="933" text-anchor="middle" font-size="11" fill="#555">setCurrentRSSI(<tspan fill="#c62828">null</tspan>)  |  setSignalStatus('<tspan fill="#c62828">lost</tspan>')</text>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="980" x2="500" y2="1015" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- =============================== -->
+  <!-- STEP 5: 근무 종료 & CSV -->
+  <!-- =============================== -->
+  <rect x="50" y="1020" width="900" height="170" rx="14" fill="white" filter="url(#sh)"/>
+  <rect x="50" y="1020" width="900" height="38" rx="14" fill="#2e7d32"/>
+  <rect x="50" y="1044" width="900" height="14" fill="#2e7d32"/>
+  <circle cx="80" cy="1039" r="13" fill="white" opacity="0.3"/>
+  <text x="80" y="1044" text-anchor="middle" fill="white" font-size="16" font-weight="800">5</text>
+  <text x="110" y="1045" fill="white" font-size="15" font-weight="700">근무 종료 → CSV 내보내기  —  handleStopWork()</text>
+
+  <!-- Stop flow -->
+  <rect x="80" y="1075" width="260" height="95" rx="10" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1.5"/>
+  <text x="210" y="1098" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">스캔 종료</text>
+  <line x1="95" y1="1106" x2="325" y2="1106" stroke="#ffcdd2"/>
+  <text x="210" y="1125" text-anchor="middle" font-size="11" fill="#555">stopScan()</text>
+  <text x="210" y="1142" text-anchor="middle" font-size="11" fill="#555">모든 타이머 clearInterval</text>
+  <text x="210" y="1157" text-anchor="middle" font-size="11" fill="#555">destroyManager()</text>
+
+  <line x1="345" y1="1120" x2="385" y2="1120" stroke="#e65100" stroke-width="2" marker-end="url(#arrO)"/>
+
+  <!-- CSV generation -->
+  <rect x="390" y="1075" width="260" height="95" rx="10" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="520" y="1098" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">CSV 생성</text>
+  <line x1="405" y1="1106" x2="635" y2="1106" stroke="#ffe0b2"/>
+  <text x="520" y="1125" text-anchor="middle" font-size="11" fill="#555">generateCSV(accountId, beaconId, data)</text>
+  <text x="520" y="1142" text-anchor="middle" font-size="11" fill="#555">→ Documents/에 .csv 파일 저장</text>
+  <text x="520" y="1157" text-anchor="middle" font-size="10" fill="#888">expo-file-system 사용</text>
+
+  <line x1="655" y1="1120" x2="695" y2="1120" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- Share -->
+  <rect x="700" y="1075" width="220" height="95" rx="10" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+  <text x="810" y="1098" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">OS 공유</text>
+  <line x1="715" y1="1106" x2="905" y2="1106" stroke="#c8e6c9"/>
+  <text x="810" y="1125" text-anchor="middle" font-size="11" fill="#555">expo-sharing</text>
+  <text x="810" y="1142" text-anchor="middle" font-size="11" fill="#555">shareAsync(fileUri)</text>
+  <text x="810" y="1157" text-anchor="middle" font-size="10" fill="#888">이메일, 카카오톡 등</text>
+
+  <!-- =============================== -->
+  <!-- Overall timeline -->
+  <!-- =============================== -->
+  <rect x="50" y="1215" width="900" height="160" rx="14" fill="white" filter="url(#sh)"/>
+  <text x="500" y="1245" text-anchor="middle" font-size="15" font-weight="700" fill="#37474f">전체 타임라인 요약</text>
+
+  <!-- Timeline line -->
+  <line x1="100" y1="1285" x2="900" y2="1285" stroke="#cfd8dc" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Timeline dots and labels -->
+  <circle cx="130" cy="1285" r="8" fill="#1565c0"/>
+  <text x="130" y="1270" text-anchor="middle" font-size="10" fill="#1565c0" font-weight="700">권한</text>
+  <text x="130" y="1310" text-anchor="middle" font-size="9" fill="#888">requestPermissions</text>
+
+  <circle cx="300" cy="1285" r="8" fill="#2e7d32"/>
+  <text x="300" y="1270" text-anchor="middle" font-size="10" fill="#2e7d32" font-weight="700">스캔 시작</text>
+  <text x="300" y="1310" text-anchor="middle" font-size="9" fill="#888">startDeviceScan</text>
+
+  <circle cx="470" cy="1285" r="8" fill="#e65100"/>
+  <text x="470" y="1270" text-anchor="middle" font-size="10" fill="#e65100" font-weight="700">이름 매칭</text>
+  <text x="470" y="1310" text-anchor="middle" font-size="9" fill="#888">device.name filter</text>
+
+  <circle cx="610" cy="1285" r="8" fill="#7b1fa2"/>
+  <text x="610" y="1270" text-anchor="middle" font-size="10" fill="#7b1fa2" font-weight="700">RSSI 수집</text>
+  <text x="610" y="1310" text-anchor="middle" font-size="9" fill="#888">디바운스 900ms</text>
+
+  <circle cx="750" cy="1285" r="8" fill="#c62828"/>
+  <text x="750" y="1270" text-anchor="middle" font-size="10" fill="#c62828" font-weight="700">유실 감지</text>
+  <text x="750" y="1310" text-anchor="middle" font-size="9" fill="#888">3초 초과 체크</text>
+
+  <circle cx="880" cy="1285" r="8" fill="#00695c"/>
+  <text x="880" y="1270" text-anchor="middle" font-size="10" fill="#00695c" font-weight="700">CSV 공유</text>
+  <text x="880" y="1310" text-anchor="middle" font-size="9" fill="#888">exportAndShare</text>
+
+  <!-- Repeating loop indicator -->
+  <path d="M 470 1330 L 470 1350 L 750 1350 L 750 1330" fill="none" stroke="#78909c" stroke-width="1.5"/>
+  <text x="610" y="1365" text-anchor="middle" font-size="10" fill="#78909c" font-weight="600">← 반복 (근무 중 계속) →</text>
+
+  <!-- Footer -->
+  <text x="500" y="1393" text-anchor="middle" font-size="10" fill="#aaa">Beacon Attendance App — BLE Scan &amp; Data Flow  •  2026-03-12</text>
+</svg>
